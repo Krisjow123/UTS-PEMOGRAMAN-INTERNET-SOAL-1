@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Portfolio - Web Profile</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <style>
+      /* Custom Styles */
+      body {
+        scroll-behavior: smooth;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f9fafb;
+        color: #212529;
+      }
+
+      /* Navbar */
+      nav.navbar {
+        backdrop-filter: saturate(180%) blur(10px);
+        background-color: rgba(33, 37, 41, 0.85) !important;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        z-index: 1030;
+      }
+      nav.navbar .nav-link {
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        transition: color 0.3s ease;
+      }
+      nav.navbar .nav-link:hover,
+      nav.navbar .nav-link.active {
+        color: #0d6efd !important;
+      }
+
+      /* Hero Section */
+      #hero {
+        min-height: 90vh;
+        background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+        color: white;
+        display: flex;
+        align-items: center;
+        text-align: center;
+        flex-direction: column;
+        padding: 4rem 1rem;
+      }
+      #hero img {
+        width: 180px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 5px solid white;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+        margin-bottom: 1.5rem;
+        animation: bounceIn 1s ease forwards;
+        opacity: 0;
+      }
+      #hero h1 {
+        font-size: 3rem;
+        font-weight: 900;
+        margin-bottom: 0.5rem;
+        animation: fadeInDown 1s ease 0.5s forwards;
+        opacity: 0;
+      }
+      #hero p.lead {
+        font-style: italic;
+        font-size: 1.25rem;
+        letter-spacing: 2px;
+        animation: fadeInUp 1s ease 0.7s forwards;
+        opacity: 0;
+      }
+      @keyframes bounceIn {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+      }
+      @keyframes fadeInDown {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        from {
+          opacity: 0;
+          transform: translateY(-15px);
+        }
+      }
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+      }
+
+      /* About Section */
+      #about {
+        background: white;
+        padding: 5rem 1rem;
+        text-align: center;
+      }
+      #about h2 {
+        font-weight: 700;
+        margin-bottom: 2rem;
+        color: #333;
+        letter-spacing: 1px;
+      }
+      #about p {
+        font-size: 1.15rem;
+        line-height: 1.8;
+        max-width: 700px;
+        margin: auto;
+        color: #555;
+      }
+
+      /* Projects Section */
+      #projects {
+        background: #f3f4f6;
+        padding: 5rem 1rem;
+      }
+
+      #projects h2 {
+        text-align: center;
+        margin-bottom: 3rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: #222;
+      }
+
+      .card {
+        border-radius: 1rem;
+        box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 12px 30px rgba(59, 130, 246, 0.3);
+      }
+      .card img {
+        border-top-left-radius: 1rem;
+        border-top-right-radius: 1rem;
+        max-height: 180px;
+        object-fit: cover;
+      }
+      .card-title {
+        font-weight: 700;
+        color: #0d6efd;
+      }
+      .card-text {
+        color: #555;
+      }
+
+      /* Contact Section */
+      #contact {
+        background: white;
+        padding: 5rem 1rem;
+      }
+      #contact h2 {
+        text-align: center;
+        margin-bottom: 3rem;
+        font-weight: 700;
+        color: #222;
+      }
+      form label {
+        font-weight: 600;
+        color: #212529;
+      }
+      form input,
+      form textarea {
+        border-radius: 0.5rem;
+        transition: box-shadow 0.3s ease;
+      }
+      form input:focus,
+      form textarea:focus {
+        box-shadow: 0 0 8px rgba(13, 110, 253, 0.6);
+        border-color: #0d6efd;
+      }
+      button.btn-primary {
+        border-radius: 0.5rem;
+        padding: 0.6rem 2rem;
+        font-weight: 700;
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+      }
+      .ratio iframe {
+        border-radius: 1rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Footer */
+      footer {
+        background-color: #212529;
+        color: white;
+        padding: 2rem 1rem;
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        font-size: 1.8rem;
+      }
+      footer a {
+        color: white;
+        transition: color 0.3s ease;
+      }
+      footer a:hover {
+        color: #0d6efd;
+      }
+
+      /* Responsive Adjustments */
+      @media (max-width: 768px) {
+        #hero {
+          min-height: 70vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand fs-4 fw-bold" href="#hero">My Portofolio</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav fs-5">
+            <li class="nav-item">
+              <a class="nav-link active" href="#hero">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About Me</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projects">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+      id="hero"
+      class="d-flex flex-column justify-content-center align-items-center"
+    >
+      <img
+        src="WhatsApp Image 2025-11-09 at 18.25.15_5e969327.jpg"
+        alt="Foto Profil"
+      />
+      <h1>Kristian Jonathan W</h1>
+      <p class="lead">Mahasiswa UPI Kampus di Purwakarta</p>
+      <p>Program Studi Pendidikan Sistem dan Teknologi Informasi</p>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about">
+      <div class="container">
+        <h2>About Me</h2>
+        <p>
+          Saya adalah mahasiswa Program Studi Pendidikan Sistem dan Teknologi
+          Informasi Saya adalah orang yang sangat energik, memiliki komunikasi
+          yang baik, saya sudah mengerjakan beberapa project yang merupakan
+          tugas mata kuliah, diantaranya membuat tugas web too do list
+          sederhana, konfigurasi jaringan internet, serta membuat project
+          sederhana berbasis arduino
+        </p>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="container">
+        <h2>Projects</h2>
+        <div class="row gy-4">
+          <div class="col-md-4">
+            <div class="card h-100">
+              <img
+                src="Screenshot 2025-11-09 211109.png"
+                class="card-img-top"
+                alt="Project 1"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Web To-Do List sederhana</h5>
+                <p class="card-text">
+                  Aplikasi to-do list sederhana yang dibuat dengan JavaScript
+                  untuk manajemen tugas harian.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100">
+              <img
+                src="WhatsApp Image 2025-11-09 at 18.42.18_43182d9f.jpg"
+                class="card-img-top"
+                alt="Project 2"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Konfigurasi Jaringan Internet</h5>
+                <p class="card-text">
+                  Konfigurasi ini bertujuan sebagai sistem yang mengatur
+                  jalannya sebuah internet.ccs
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100">
+              <img
+                src="WhatsApp Image 2025-11-09 at 23.12.44_71b5fcd9.jpg"
+                class="card-img-top"
+                alt="Project 3"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Project Sederhana Berbasis Arduino</h5>
+                <p class="card-text">
+                  Membuat alat pendektesi suhu ruangan yang tujuannya untuk
+                  menghitung berapa suhu yang terdapat pada suatu ruangan
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <div class="row gy-4 align-items-center">
+          <div class="col-lg-6">
+            <form id="contactForm" novalidate>
+              <div class="mb-3">
+                <label for="name" class="form-label">Nama Lengkap</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="name"
+                  placeholder="Masukkan nama lengkap"
+                  required
+                />
+                <div class="invalid-feedback">Nama lengkap wajib diisi.</div>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  placeholder="Masukkan email aktif"
+                  required
+                />
+                <div class="invalid-feedback">
+                  Email yang valid wajib diisi.
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="message" class="form-label">Pesan</label>
+                <textarea
+                  class="form-control"
+                  id="message"
+                  rows="5"
+                  placeholder="Tulis pesan disini"
+                  required
+                ></textarea>
+                <div class="invalid-feedback">Pesan tidak boleh kosong.</div>
+              </div>
+              <button type="submit" class="btn btn-primary w-100">
+                Submit / Kirim
+              </button>
+            </form>
+          </div>
+          <div class="col-lg-6">
+            <div class="ratio ratio-16x9 shadow">
+              <iframe
+                src="https://www.youtube.com/embed/3JZ_D3ELwOQ"
+                title="YouTube video favorite streamer"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <a
+        href="https://www.instagram.com/krisjow_?igsh=a3ExZXY1OHlpd2w%3D&utm_source=qr"
+        target="_blank"
+        aria-label="Instagram"
+        rel="noopener"
+        ><i class="bi bi-instagram"></i
+      ></a>
+      <a
+        href="https://www.facebook.com/share/14NJS7ZT8mf/?mibextid=wwXIfr"
+        target="_blank"
+        aria-label="Facebook"
+        rel="noopener"
+        ><i class="bi bi-facebook"></i
+      ></a>
+      <a
+        href="www.linkedin.com/in/kristian-jonathan-830399328"
+        target="_blank"
+        aria-label="LinkedIn"
+        rel="noopener"
+        ><i class="bi bi-linkedin"></i
+      ></a>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Bootstrap form validation
+      (() => {
+        "use strict";
+
+        const form = document.getElementById("contactForm");
+
+        form.addEventListener(
+          "submit",
+          (event) => {
+            if (!form.checkValidity()) {
+              event.preventDefault();
+              event.stopPropagation();
+              alert("Form perlu diisi semua terlebih dahulu dengan benar!");
+            } else {
+              event.preventDefault();
+              alert("Terima kasih, pesan Anda telah terkirim!");
+              form.reset();
+            }
+            form.classList.add("was-validated");
+          },
+          false
+        );
+      })();
+    </script>
+  </body>
+</html>
